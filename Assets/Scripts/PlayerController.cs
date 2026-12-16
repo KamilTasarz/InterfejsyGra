@@ -92,30 +92,42 @@ public class PlayerController : MonoBehaviour
 
         float absAngle = Mathf.Abs(signedAngle);
 
-        if (absAngle < angle)
+        if (!isReloading && reloadAction.ReadValue<float>() > 0.1f)
         {
-            if (triggerAction.ReadValue<float>() > 0.1f && absAngle < hitAngle)
+            Reload();
+            reloadTimer = 0.0f;
+        }
+
+        if (triggerAction.ReadValue<float>() > 0.1f && !isCooldown && !isReloading && ammo > 0) {
+
+            AudioManager.Instance.PlaySFX("SHOOT");
+            AudioManager.Instance.PlaySFX("BETWEEN1");
+            AudioManager.Instance.PlaySFX("BETWEEN2");
+            AudioManager.Instance.PlaySFX("SHELLS-DROP");
+            cooldownTimer = 0.0f;
+            ammo--;
+
+            if (absAngle < angle)
             {
-                AudioManager.Instance.PlaySFX("SHOOT");
-                AudioManager.Instance.PlaySFX("BETWEEN1");
-                AudioManager.Instance.PlaySFX("BETWEEN2");
-                AudioManager.Instance.PlaySFX("SHELLS-DROP");
-                Destroy(enemy.gameObject);
-                return;
-            }
+                if (absAngle < hitAngle)
+                {
+                    Destroy(enemy.gameObject);
+                    return;
+                }
 
-            float val = Mathf.Clamp01((angle - absAngle) / angle);
+                float val = Mathf.Clamp01((angle - absAngle) / angle);
 
-            print("Abs: " + absAngle);
-            print("Val: " +val);
+                print("Abs: " + absAngle);
+                print("Val: " + val);
 
-            if (signedAngle > 0.0f)
-            {
+                if (signedAngle > 0.0f)
+                {
 
-                HapticsManager.Instance?.Vibrate(val, 0, 0.1f);
-            } else
-            {
-                HapticsManager.Instance?.Vibrate(0, val, 0.1f);
+                    HapticsManager.Instance?.Vibrate(val, 0, 0.1f);
+                } else
+                {
+                    HapticsManager.Instance?.Vibrate(0, val, 0.1f);
+                }
             }
         }
         wasRotating = isRotating;
