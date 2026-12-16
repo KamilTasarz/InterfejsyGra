@@ -18,7 +18,11 @@ public class EnemyScript : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             EnemyManager.instance.RestartGame();
-            Destroy(this);
+            Destroy(gameObject);
         }
+    }
+    private void OnCollisionEnter(Collision collision)
+    {
+        Destroy(gameObject);
     }
 }
