@@ -136,6 +136,7 @@ public class PlayerController : MonoBehaviour
 
     void Reload()
     {
+        AudioManager.Instance.PlaySFX("RELOAD");
         ammo = 5;
     }
 }

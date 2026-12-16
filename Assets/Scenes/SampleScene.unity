@@ -627,6 +627,10 @@ MonoBehaviour:
   angle: 25
   hitAngle: 20
   turnSpeed: 45
+  reloadTime: 1
+  cooldownTime: 0.5
+  cooldownTimer: 10
+  reloadTimer: 10
 --- !u!1 &1773919750
 GameObject:
   m_ObjectHideFlags: 0
@@ -791,6 +795,34 @@ PrefabInstance:
     - target: {fileID: 5033620836049523036, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
       propertyPath: m_Name
       value: AudioManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 7345948180733384544, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
+      propertyPath: sfxSounds.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7345948180733384544, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
+      propertyPath: sfxSounds.Array.data[4].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 930e7e275e9e73d41823df9818c73215, type: 3}
+    - target: {fileID: 7345948180733384544, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
+      propertyPath: sfxSounds.Array.data[4].name
+      value: EMPTY-SHELL
+      objectReference: {fileID: 0}
+    - target: {fileID: 7345948180733384544, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
+      propertyPath: sfxSounds.Array.data[5].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 335e4b1b6d793824793ada52ff0403bd, type: 3}
+    - target: {fileID: 7345948180733384544, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
+      propertyPath: sfxSounds.Array.data[5].name
+      value: RELOAD
+      objectReference: {fileID: 0}
+    - target: {fileID: 7345948180733384544, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
+      propertyPath: sfxSounds.Array.data[4].volume
+      value: 0.571
+      objectReference: {fileID: 0}
+    - target: {fileID: 7345948180733384544, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
+      propertyPath: sfxSounds.Array.data[5].volume
+      value: 0.633
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
