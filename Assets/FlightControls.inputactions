@@ -1,0 +1,75 @@
+{
+    "version": 1,
+    "name": "FlightControls",
+    "maps": [
+        {
+            "name": "Flight",
+            "id": "9bb6d914-19e2-4a13-8d14-22f897c4b368",
+            "actions": [
+                {
+                    "name": "Movement",
+                    "type": "Value",
+                    "id": "8b91219e-4f4e-439e-92aa-8758234e09e9",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "SpeedLever",
+                    "type": "Value",
+                    "id": "6f25194d-3e4f-4f8c-9b52-cf15c37a7d82",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "Shoot",
+                    "type": "Button",
+                    "id": "b278619d-12e6-40ce-9056-adbb6b15c3d5",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "2f3f8a96-a600-4d0d-92d7-d49c678e7622",
+                    "path": "<HID::Thrustmaster, Inc. USB Game Controllers>/stick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Movement",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0de88fec-4fca-48de-8b6a-f361e7b58f3e",
+                    "path": "<HID::Thrustmaster, Inc. USB Game Controllers>/z",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SpeedLever",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f613e0a7-44e0-4ccf-aca7-863551f37161",
+                    "path": "<HID::Thrustmaster, Inc. USB Game Controllers>/trigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Shoot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
