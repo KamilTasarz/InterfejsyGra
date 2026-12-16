@@ -3,60 +3,64 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    public float velMulti = 20f;
-    public float maxMulti = 200f;
-    public float breakFactor = 0f;
-    public float pitchSpeed = 60f;     
-    public float yawSpeed = 50f;      
-    public float maxPitchAngle = 45f; 
-    public float maxRollAngle = 35f;   
-    public float rotationSmooth = 8f; 
+    public LayerMask enemyLayer;
+    public float angle = 20.0f;
+    public float turnSpeed = 90.0f; 
 
-    private Rigidbody rb;
     private InputAction leverAction;
     private InputAction stickAction;
-
-    private Vector2 smoothInput;
-    private float speed;
-    private float targetPitch;
-    private float targetYaw;
+    private InputAction triggerAction;
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody>();
         var playerInput = GetComponent<PlayerInput>();
         leverAction = playerInput.actions["SpeedLever"];
         stickAction = playerInput.actions["Movement"];
-
-        targetYaw = transform.eulerAngles.y;
+        triggerAction = playerInput.actions["Shoot"];
     }
 
     private void Update()
     {
-        
         float speedFactor = leverAction.ReadValue<float>();
         Vector2 rawMovement = stickAction.ReadValue<Vector2>();
 
-        speed = Mathf.Max(0f, speedFactor - breakFactor);
+        if (Mathf.Abs(rawMovement.x) > 0.1f)
+        {
+            Vector3 rot = transform.rotation.eulerAngles;
+            rot.y += speedFactor * rawMovement.x * turnSpeed * Time.deltaTime;
+            transform.rotation = Quaternion.Euler(rot);
+        }
 
-        smoothInput = Vector2.Lerp(smoothInput, rawMovement, Time.deltaTime * rotationSmooth);
-    }
+        EnemyScript enemy = FindAnyObjectByType<EnemyScript>();
+        if (enemy == null) return;
 
-    private void FixedUpdate()
-    {
-        rb.linearVelocity += transform.forward * speed * velMulti;
-        if (rb.linearVelocity.magnitude > 20.0f) rb.linearVelocity = transform.forward * speed * maxMulti;
-        rb.useGravity = rb.linearVelocity.magnitude <= 1.0f;
+        Vector3 toEnemy = (enemy.transform.position - transform.position).normalized;
 
-        targetPitch += smoothInput.y * pitchSpeed * Time.fixedDeltaTime;
-        //targetPitch = Mathf.Clamp(targetPitch, -maxPitchAngle, maxPitchAngle);
+        float signedAngle = Vector3.SignedAngle(transform.forward, toEnemy, Vector3.up);
 
-        targetYaw += smoothInput.x * yawSpeed * Time.fixedDeltaTime;
-        float targetRoll = -smoothInput.x * maxRollAngle;
+        float absAngle = Mathf.Abs(signedAngle);
 
-        Quaternion targetRotation = Quaternion.Euler(targetPitch, targetYaw, targetRoll);
-        Quaternion nextRotation = Quaternion.Slerp(rb.rotation, targetRotation, Time.fixedDeltaTime * rotationSmooth);
+        if (absAngle < angle)
+        {
+            if (triggerAction.ReadValue<float>() > 0.1f)
+            {
+                Destroy(enemy.gameObject);
+                return;
+            }
 
-        rb.MoveRotation(nextRotation);
+            float val = Mathf.Clamp01((angle - absAngle) / angle);
+
+            print("Abs: " + absAngle);
+            print("Val: " +val);
+
+            if (signedAngle > 0.0f)
+            {
+
+                HapticsManager.Instance?.Vibrate(val, 0, 0.1f);
+            } else
+            {
+                HapticsManager.Instance?.Vibrate(0, val, 0.1f);
+            }
+        }
     }
 }

@@ -1,24 +1,34 @@
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 public class EnemyManager : MonoBehaviour
 {
     public static EnemyManager instance { get; private set; }
     public GameObject enemyObj;
     public float radius = 10.0f;
     public Transform player;
+    public int points = 0;
 
     private void Awake()
     {
         if (instance != null && instance != this)
         {
-            Destroy(gameObject);
+            //Destroy(gameObject);
             return;
         }
 
         instance = this;
     }
 
-    [ContextMenu("Spawn")]
+    private void OnEnable()
+    {
+        SpawnEnemy();
+    }
+
+    public void IncreasePoints()
+    {
+        points++;
+    }
+
     public void SpawnEnemy()
     {
         float angle = Random.Range(0, 360.0f);
@@ -27,9 +37,14 @@ public class EnemyManager : MonoBehaviour
         Vector3 pos = player.transform.position;
         pos += new Vector3(offset.x, 0, offset.y);
 
-        Quaternion rot = Quaternion.LookRotation(pos - transform.forward);
+        Quaternion rot = Quaternion.LookRotation(player.position - pos);
 
         Instantiate(enemyObj, pos, rot);
+    }
+
+    public void RestartGame()
+    {
+
     }
 
 }
