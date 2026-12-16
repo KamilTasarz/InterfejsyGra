@@ -5,7 +5,10 @@ public class PlayerController : MonoBehaviour
 {
     public LayerMask enemyLayer;
     public float angle = 20.0f;
-    public float turnSpeed = 90.0f; 
+    public float turnSpeed = 90.0f;
+
+    private bool isRotating;
+    private bool wasRotating;
 
     private InputAction leverAction;
     private InputAction stickAction;
@@ -29,6 +32,19 @@ public class PlayerController : MonoBehaviour
             Vector3 rot = transform.rotation.eulerAngles;
             rot.y += speedFactor * rawMovement.x * turnSpeed * Time.deltaTime;
             transform.rotation = Quaternion.Euler(rot);
+            isRotating = true;
+            //wasRotating = true;
+        } else {
+            isRotating = false;
+        }
+
+        if (isRotating != wasRotating) {
+            AudioManager.Instance.PlayMusic("TURRET_ROTATE", AudioManager.Instance.musicSource);
+            //wasRotating = false;
+            print("jestem tu");
+        }
+        if (!isRotating) { 
+            AudioManager.Instance.StopMusic(AudioManager.Instance.musicSource);
         }
 
         EnemyScript enemy = FindAnyObjectByType<EnemyScript>();
@@ -44,6 +60,10 @@ public class PlayerController : MonoBehaviour
         {
             if (triggerAction.ReadValue<float>() > 0.1f)
             {
+                AudioManager.Instance.PlaySFX("SHOOT");
+                AudioManager.Instance.PlaySFX("BETWEEN1");
+                AudioManager.Instance.PlaySFX("BETWEEN2");
+                AudioManager.Instance.PlaySFX("SHELLS-DROP");
                 Destroy(enemy.gameObject);
                 return;
             }
@@ -62,5 +82,6 @@ public class PlayerController : MonoBehaviour
                 HapticsManager.Instance?.Vibrate(0, val, 0.1f);
             }
         }
+        wasRotating = isRotating;
     }
 }
