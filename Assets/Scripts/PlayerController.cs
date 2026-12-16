@@ -13,8 +13,6 @@ public class PlayerController : MonoBehaviour
 
     public float cooldownTimer = 10.0f;
     public float reloadTimer = 10.0f;
-    public float angle = 20.0f;
-    public float turnSpeed = 90.0f;
 
     private bool isRotating;
     private bool wasRotating;
