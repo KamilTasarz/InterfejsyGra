@@ -817,12 +817,28 @@ PrefabInstance:
       value: RELOAD
       objectReference: {fileID: 0}
     - target: {fileID: 7345948180733384544, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
+      propertyPath: sfxSounds.Array.data[0].volume
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7345948180733384544, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
+      propertyPath: sfxSounds.Array.data[1].volume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7345948180733384544, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
+      propertyPath: sfxSounds.Array.data[2].volume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7345948180733384544, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
       propertyPath: sfxSounds.Array.data[4].volume
-      value: 0.571
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 7345948180733384544, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
       propertyPath: sfxSounds.Array.data[5].volume
-      value: 0.633
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7345948180733384544, guid: cdd27cd816edd05479cbaf903833e298, type: 3}
+      propertyPath: musicSounds.Array.data[0].volume
+      value: 0.3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

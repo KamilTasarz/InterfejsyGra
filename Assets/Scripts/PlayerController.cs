@@ -114,7 +114,8 @@ public class PlayerController : MonoBehaviour
         }
 
 
-        if (triggerAction.ReadValue<float>() > 0.1f && !isCooldown && !isReloading && ammo > 0) {
+        if (triggerAction.ReadValue<float>() > 0.1f && !isCooldown && !isReloading && ammo > 0)
+        {
 
             AudioManager.Instance.PlaySFX("SHOOT");
             AudioManager.Instance.PlaySFX("BETWEEN1");
@@ -123,14 +124,17 @@ public class PlayerController : MonoBehaviour
             cooldownTimer = 0.0f;
             ammo--;
 
-            
+
             if (absAngle < hitAngle)
             {
                 Destroy(enemy.gameObject);
                 return;
             }
-            
-        }
+
+        } else if (triggerAction.ReadValue<float>() > 0.1f && !isCooldown && !isReloading && ammo <= 0) {
+            AudioManager.Instance.PlaySFX("EMPTY-SHELL");
+			cooldownTimer = 0.0f;
+		}
         wasRotating = isRotating;
     }
 
