@@ -39,7 +39,7 @@ public class PlayerController : MonoBehaviour
         if (reloadTimer < reloadTime)
         {
             isReloading = true;
-            reloadTime += Time.deltaTime;
+            reloadTimer += Time.deltaTime;
         }
         else
         {
@@ -98,6 +98,22 @@ public class PlayerController : MonoBehaviour
             reloadTimer = 0.0f;
         }
 
+        if (absAngle < angle)
+        {
+            float val = Mathf.Clamp01((angle - absAngle) / angle);
+
+            if (signedAngle > 0.0f)
+            {
+
+                HapticsManager.Instance?.Vibrate(val, 0, 0.1f);
+            }
+            else
+            {
+                HapticsManager.Instance?.Vibrate(0, val, 0.1f);
+            }
+        }
+
+
         if (triggerAction.ReadValue<float>() > 0.1f && !isCooldown && !isReloading && ammo > 0) {
 
             AudioManager.Instance.PlaySFX("SHOOT");
@@ -107,28 +123,13 @@ public class PlayerController : MonoBehaviour
             cooldownTimer = 0.0f;
             ammo--;
 
-            if (absAngle < angle)
+            
+            if (absAngle < hitAngle)
             {
-                if (absAngle < hitAngle)
-                {
-                    Destroy(enemy.gameObject);
-                    return;
-                }
-
-                float val = Mathf.Clamp01((angle - absAngle) / angle);
-
-                print("Abs: " + absAngle);
-                print("Val: " + val);
-
-                if (signedAngle > 0.0f)
-                {
-
-                    HapticsManager.Instance?.Vibrate(val, 0, 0.1f);
-                } else
-                {
-                    HapticsManager.Instance?.Vibrate(0, val, 0.1f);
-                }
+                Destroy(enemy.gameObject);
+                return;
             }
+            
         }
         wasRotating = isRotating;
     }
